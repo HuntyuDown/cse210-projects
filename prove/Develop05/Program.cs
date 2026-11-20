@@ -70,7 +70,7 @@ class Program
 
 
             //Choice selector
-            if (choice == 1)//Save
+            if (choice == 1)//Save*
             {
                 Console.Write("What is the name of your .txt file (dont include '.txt'):");
                 string filename = Console.ReadLine() + ".txt";
@@ -81,11 +81,13 @@ class Program
 
                     for (int i = 0; i < goals.Count; i++)
                     {
+                        // Placed a '|' to brake up the txt inital read
+
                         if (goals[i].GoalType() == "Simple Goal- ")
                         {
                             //title, discription, points, reward, compleatedBool
                             SimpleGoal simpleGoal = (SimpleGoal)goals[i];
-
+                            //6
                             outputFile.WriteLine($"{goals[i].GoalType()}~{goals[i].GetTittle()}~{goals[i].GetDiscription()}~{goals[i].GetPoints()}~{goals[i].GetReward()}~{simpleGoal.GetCompleatBool()}");
 
                         }
@@ -93,12 +95,14 @@ class Program
                         {
                             // string title, string discription, int points, int reward, int compleated
                             EternalGoal eternalGoal = (EternalGoal)goals[i];
+                            //6
                             outputFile.WriteLine($"{goals[i].GoalType()}~{goals[i].GetTittle()}~{goals[i].GetDiscription()}~{goals[i].GetPoints()}~{goals[i].GetReward()}~{eternalGoal.GetCompleatInt()}");
                         }
 
                         else if (goals[i].GoalType() == "List Goal- ")
                         {
                             ListGoal listGoal = (ListGoal)goals[i];
+                            //8
                             // string title, string discription, int points, int reward, int compleated, int reps, bool finished
                             outputFile.WriteLine($"{goals[i].GoalType()}~{goals[i].GetTittle()}~{goals[i].GetDiscription()}~{goals[i].GetPoints()}~{goals[i].GetReward()}~{listGoal.GetCompleatInt()}~{listGoal.GetReps()}~{listGoal.GetFinished()}");
                         }
@@ -116,6 +120,80 @@ class Program
             }
             else if (choice == 2)//load
             {
+
+
+                // example code
+                // string filename = "myFile.txt";
+                // string[] lines = System.IO.File.ReadAllLines(filename);
+
+                // foreach (string line in lines)
+                // {
+                //     string[] parts = line.Split(",");
+
+                //     string firstName = parts[0];
+                //     string lastName = parts[1];
+                // }
+
+                Console.Write("\nWhat file do you want to load from? (Dont add .txt): ");
+                string fileName = Console.ReadLine() + ".txt";
+                Console.WriteLine($"Reading from: {fileName}");
+
+                string[] lines = System.IO.File.ReadAllLines(fileName);
+
+                //clear out my old list
+                goals.Clear();
+
+
+                foreach (string line in lines)
+                {
+                    //Each read line in the file gets its own parts file with the name index starting at 0
+                    string[] parts = line.Split("~");
+
+                    String goalType = parts[0];
+
+
+                    //The classes were generated with ----- List<Goal> goals = new List<Goal>();
+                    if (goalType == "Simple Goal- ")
+                    {
+                        goals.Add(new SimpleGoal(parts[1], parts[2], int.Parse(parts[3]), int.Parse(parts[4]), bool.Parse(parts[5])));
+                        //Simple goal info
+                        //outputFile.WriteLine($"{goals[i].GoalType()}~{goals[i].GetTittle()}~{goals[i].GetDiscription()}~{goals[i].GetPoints()}~{goals[i].GetReward()}~{simpleGoal.GetCompleatBool()}");
+                        //string tittle, string discription, int points, int reward, bool compleated
+
+                    }
+                    else if (goalType == "Eternal Goal- ")
+                    {
+                        goals.Add(new EternalGoal(parts[1], parts[2], int.Parse(parts[3]), int.Parse(parts[4]), int.Parse(parts[5])));
+                        //eternal goal info:
+                        //outputFile.WriteLine($"{goals[i].GoalType()}~{goals[i].GetTittle()}~{goals[i].GetDiscription()}~{goals[i].GetPoints()}~{goals[i].GetReward()}~{eternalGoal.GetCompleatInt()}");
+                        //string title, string discription, int points, int reward, int compleated
+                    }
+                    else if (goalType == "List Goal- ")
+                    {
+                        goals.Add(new ListGoal(parts[1], parts[2], int.Parse(parts[3]), int.Parse(parts[4]), int.Parse(parts[5]), int.Parse(parts[6]), bool.Parse(parts[7])));
+                        //list goal info:
+                        //outputFile.WriteLine($"{goals[i].GoalType()}~{goals[i].GetTittle()}~{goals[i].GetDiscription()}~{goals[i].GetPoints()}~{goals[i].GetReward()}~{listGoal.GetCompleatInt()}~{listGoal.GetReps()}~{listGoal.GetFinished()}");
+                        //string title, string discription, int points, int reward, int compleated, int reps, bool finished) : base(title, discription, points, reward
+
+                    }
+
+
+
+                }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
             }
             else if (choice == 3)//Quit*
@@ -208,7 +286,7 @@ class Program
                 {
                     Console.Write($"#{i + 1}: ");
                     goals[i].IsCompleatedString();
-                    Console.Write(goals[i].GetTittle());
+                    Console.Write(goals[i].GetTittle() + ", ");
                     Console.Write(goals[i].GetDiscription());
                     Console.WriteLine();
                 }
@@ -222,18 +300,7 @@ class Program
 
 
 
-
-
-
-
-
-
         }
-
-
-
-
-
 
 
     }
