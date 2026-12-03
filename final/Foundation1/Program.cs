@@ -11,6 +11,8 @@ class Program
         vids[0].AddComment("Jef", "How many to build a tazor???");
         vids[0].AddComment("Nathan", "So your the reson there wernt any at the store!!!");
         vids[0].DisplayVideoandCommentSection();
+        vids[0].NumComments();
+
         Console.WriteLine();
 
 
@@ -18,7 +20,9 @@ class Program
         vids[1].AddComment("James", "So... Your not supposed to drink bath water...");
         vids[1].AddComment("Jef", "Bro, how did you forget the bath toster!!!");
         vids[1].AddComment("Nathan", "I rely didnt need to see that :O ");
+        vids[1].AddComment("Adds Ink", "You should buy our water next time!!!");
         vids[1].DisplayVideoandCommentSection();
+        vids[1].NumComments();
         Console.WriteLine();
 
         vids.Add(new Video("Which brain rot is better dank meams or 67", "Your Mom", 20));
@@ -26,6 +30,7 @@ class Program
         vids[2].AddComment("Jef", "Brugh im a smooth brain now");
         vids[2].AddComment("Nathan", "Why are you guys always in the same comments section as me?");
         vids[2].DisplayVideoandCommentSection();
+        vids[2].NumComments();
         Console.WriteLine();
 
 

@@ -29,5 +29,9 @@ public class Video
             _comment[i].Display();
         }
     }
+    public void NumComments()
+    {
+        Console.WriteLine($"Number of Comments:{_comment.Count}");
+    }
 
 }
