@@ -60,7 +60,7 @@ public class ListGoal : Goal
                 _finished = true;
             }
             
-            if (_finished == true)
+            else if (_finished == true)
             {
                 Console.WriteLine("You already finished this goal!!!");
             }
