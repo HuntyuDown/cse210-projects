@@ -6,10 +6,10 @@ public class Customer
     private bool _isUSA;
 
     //repetitave for the project feilds
-    string _street;
-    string _city;
-    string _state;
-    string _country;
+    private string _street;
+    private string _city;
+    private string _state;
+    private string _country;
 
 
 

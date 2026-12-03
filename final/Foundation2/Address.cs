@@ -1,9 +1,9 @@
 public class Address
 {
-    string _street;
-    string _city;
-    string _state;
-    string _Country;
+    private string _street;
+    private string _city;
+    private string _state;
+    private string _country;
 
 
     //cosntructor
@@ -12,17 +12,17 @@ public class Address
         _street = street;
         _city = city;
         _state = state;
-        _Country = country;
+        _country = country;
     }
 
 
     public string GetAddress()
     {
-        return _street + ", " + _city + ", " + _state + ", " + _Country;
+        return _street + ", " + _city + ", " + _state + ", " + _country;
     }
     public bool isUSA()
     {
-        if (_Country == "USA")
+        if (_country == "USA")
         {
             return true;
         }
